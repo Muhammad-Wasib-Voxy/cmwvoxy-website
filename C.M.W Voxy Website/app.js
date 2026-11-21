@@ -10,21 +10,21 @@ var FEATURED = { assets: 2, apps: 1 }; // how many assets and apps to show on th
 
 /*Cover image: add the picture path as a 6th item, e.g. ["Title", "Description", "Play", "link", ["Tag"], "images/my-game.png"] */
 var GAMES = [
-  ["Vocal Drive", "A voice based car controller game.", "Play", "https://cmwvoxy.itch.io/vocal-drive", ["Racing", "Driving"]],
-  ["Mom of Night", "Survive the horror night in presence of Mom of Night", "Play", "https://cmwvoxy.itch.io/mom-of-night", ["Horror", "3D", "Godot"]],
-  ["1% Battery", "Subway Station based theif catching game.", "Play", "https://cmwvoxy.itch.io/1battery", ["Arcade", "2D"]],
+  ["Vocal Drive", "A voice based car controller game.", "Play", "https://cmw-voxy.itch.io/vocal-drive", ["Racing", "Driving"]],
+  ["Mom of Night", "Survive the horror night in presence of Mom of Night", "Play", "https://cmw-voxy.itch.io/mom-of-night", ["Horror", "3D", "Godot"]],
+  ["1% Battery", "Subway Station based theif catching game.", "Play", "https://cmw-voxy.itch.io/1battery", ["Arcade", "2D"]],
   ["Spacy Fire", "Simple Space shooter game.", "Play", "https://cmwvoxy.itch.io/spacy-fire", ["Shooter", "2D"]],
-  ["TopDown Traffic", "A top to down traffic racing game.", "Play", "https://cmwvoxy.itch.io/topdown-traffic", ["Racing", "Turbowarp"]],
-  ["Paper Minecraft", "A Minecraft recreation in 2D graphics.", "Play", "https://cmwvoxy.itch.io/paper-minecraft", ["Turbowarp", "Survival"]]
+  ["TopDown Traffic", "A top to down traffic racing game.", "Play", "https://cmw-voxy.itch.io/topdown-traffic", ["Racing", "Turbowarp"]],
+  ["Paper Minecraft", "A Minecraft recreation in 2D graphics.", "Play", "https://cmw-voxy.itch.io/paper-minecraft", ["Turbowarp", "Survival"]]
 ];
 
 
 
 var ASSETS = [
-  ["Pixel 3D Workshop toolkit", "23 workshop 3d tools for games and animations.", "3D", ITCH, ["3D", "Tools", "Models"]],
-  ["Campsite Envionment", "Premade Capsite Environment world for using in games and animations.", "3D", ITCH, ["3D", "Environment", "Models"]],
-  ["30 Pixel Backgrounds", "A set of 30 pixellate baclgrounds for 2d games or graphics.", "2D", ITCH, ["2D", "UI", "Pixel"]],
-  ["Paper Minecraft Assets", "Assets for creating 2D minecraft style game.", "2D", ITCH, ["2D", "Environment", "Sprites"]]
+  ["Pixel 3D Workshop toolkit", "23 workshop 3d tools for games and animations.", "3D", "https://cmw-voxy.itch.io/3d-toolkit", ["3D", "Tools", "Models"]],
+  ["Campsite Envionment", "Premade Capsite Environment world for using in games and animations.", "3D", "https://cmw-voxy.itch.io/campsite-world", ["3D", "Environment", "Models"]],
+  ["30 Pixel Backgrounds", "A set of 30 pixellate baclgrounds for 2d games or graphics.", "2D", "https://cmw-voxy.itch.io/30-pixel-backgrounds", ["2D", "UI", "Pixel"]],
+  ["Paper Minecraft Assets", "Assets for creating 2D minecraft style game.", "2D", "https://cmw-voxy.itch.io/paper-minecraft-assets", ["2D", "Environment", "Sprites"]]
 ];
 
 
