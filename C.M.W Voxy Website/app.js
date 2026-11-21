@@ -67,7 +67,7 @@ var YT = "https://youtube.com/@cmwvoxy", MAIL = "wasibnwasiq@gmail.com";
 
 var LINKS = [
   ["Discord", "Join the community, get help & see work in progress.", "https://discord.gg/HTCVGdR8yx"],
-  ["WhatsApp channel", "Get updates on Releases & Newses.", "https://whatsapp.com/channel/0029Vaht8evDjiOhVDbv6N1n"],
+  ["WhatsApp channel", "Get updates on Releases & Newses.", "https://whatsapp.com/channel/0029Vb6fwuA2pLFUjhz8W1g"],
   ["Github", "Get Dev resources here.", "https://github.com/Muhammad-Wasib-Voxy"],
   ["GameDev Market", "Buy my assets packs & game-ready models.", "https://www.gamedevmarket.net/member/cmw-voxy/"],
   ["itch.io", "Play my games & download my assets.", ITCH],
