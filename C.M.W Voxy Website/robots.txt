@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cmwvoxy.pages.dev/sitemap.xml
