@@ -1,0 +1,109 @@
+/* Extras: Sigma Mode, page transitions, custom cursor, toasts, achievements, share bar, stacking cards, particles, 404 game */
+
+/* ---- Sigma Mode: near-black with neon-blue outlines and glow ---- */
+:root[data-theme="sigma"]{color-scheme:dark;--fg:#e8f1ff;--muted:#8da7dc;--card:#060b1c;--paper:rgba(3,7,20,.9);--line:#0070ff;--sh:#0070ff;--sh2:#00c8ff;--sh3:#0b2a6e;--soft:#0b1840;--ink:#eaf2ff;--blue:#1f8bff;--sky:#4ea1ff;--bg1:#01030b;--bg2:#040a22;--bg3:#0a0630;--gl:rgba(31,139,255,.12)}
+:root[data-theme="sigma"] body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+:root[data-theme="sigma"] main,:root[data-theme="sigma"] footer{box-shadow:6px 6px 0 #0070ff,0 0 44px rgba(0,112,255,.28)}
+:root[data-theme="sigma"] header{box-shadow:0 4px 0 #0070ff,0 6px 30px rgba(0,112,255,.4)}
+:root[data-theme="sigma"] h1,:root[data-theme="sigma"] h2{text-shadow:0 0 20px rgba(31,139,255,.55)}
+:root[data-theme="sigma"] .hero h1{text-shadow:0 0 26px rgba(255,255,255,.45)}
+:root[data-theme="sigma"] .hero,:root[data-theme="sigma"] .cta,:root[data-theme="sigma"] .intro{background:linear-gradient(135deg,#071a52,#0a55d6)}
+:root[data-theme="sigma"] .item:hover,:root[data-theme="sigma"] .pillar:hover,:root[data-theme="sigma"] .rule:hover,:root[data-theme="sigma"] .linkcard:hover{box-shadow:9px 9px 0 #0070ff,0 0 30px rgba(0,170,255,.6)}
+:root[data-theme="sigma"] .btn:hover{box-shadow:6px 6px 0 #0070ff,0 0 22px rgba(0,170,255,.7)}
+:root[data-theme="sigma"] .marquee{background:#02060f;border-color:#0070ff}
+:root[data-theme="sigma"] .spot{background:radial-gradient(circle,rgba(0,200,255,.3),transparent 65%)}
+:root[data-theme="sigma"] .sprog{background:linear-gradient(90deg,#00c8ff,#1f8bff);border-bottom-color:#0070ff}
+:root[data-theme="sigma"] .logobox{background:#fff}
+:root[data-theme="sigma"] .pulse{box-shadow:0 0 12px #18c964}
+
+/* ---- page transitions: blue curtain wipe with the logo and a progress bar ---- */
+.curtain,html.cw-in::before{background:linear-gradient(135deg,#0070ff,#0a2878)}
+:root[data-theme="sigma"] .curtain,:root[data-theme="sigma"].cw-in::before{background:linear-gradient(135deg,#071a52,#0a55d6)}
+.curtain{position:fixed;inset:0;z-index:400;transform:translateY(100%);transition:transform .28s cubic-bezier(.7,0,.3,1);pointer-events:all}
+.curtain.go{transform:translateY(0)}
+.curtain.lift{transform:translateY(-100%);transition-duration:.42s;transition-timing-function:cubic-bezier(.7,0,.2,1)}
+.curtain img{position:absolute;left:50%;top:50%;width:130px;height:auto;transform:translate(-50%,calc(-50% - 40px));animation:cwpop .3s cubic-bezier(.2,1.4,.4,1) both}
+.curtain i{position:absolute;left:50%;top:calc(50% + 62px);width:190px;height:10px;margin-left:-98px;border:3px solid #fff;border-radius:99px;overflow:hidden}
+.curtain i::after{content:"";position:absolute;inset:0;width:0;background:#fff;transition:width .28s ease-out}
+.curtain.go i::after{width:65%}
+.curtain.lift i::after{width:100%}
+@keyframes cwpop{from{scale:.7;opacity:.4}}
+/* the page that opens after a click starts covered by the same curtain, then lifts */
+html.cw-in::before{content:"";position:fixed;inset:0;z-index:400;background-image:url(../img/brand/logo-512.png),linear-gradient(135deg,#0070ff,#0a2878);background-repeat:no-repeat;background-size:130px auto,100% 100%;background-position:50% calc(50% - 40px),0 0;animation:cwfail 0s 3.2s forwards}
+:root[data-theme="sigma"].cw-in::before{background-image:url(../img/brand/logo-512.png),linear-gradient(135deg,#071a52,#0a55d6)}
+html.cw-in::after{content:"";position:fixed;z-index:401;left:50%;top:calc(50% + 62px);width:190px;height:10px;margin-left:-98px;border:3px solid #fff;border-radius:99px;background:linear-gradient(#fff,#fff) 0 0/65% 100% no-repeat;animation:cwbar .45s ease-out forwards,cwfail 0s 3.2s forwards}
+html.cw-in.cw-out::before{animation:cwlift .42s cubic-bezier(.7,0,.2,1) forwards}
+html.cw-in.cw-out::after{animation:cwlift .42s cubic-bezier(.7,0,.2,1) forwards;background-size:100% 100%}
+@keyframes cwbar{to{background-size:100% 100%}}
+@keyframes cwlift{to{transform:translateY(-100%)}}
+@keyframes cwfail{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.curtain{display:none}}
+html[data-motion="off"] .curtain{display:none}
+
+/* ---- custom cursor ---- */
+html.cc,html.cc *{cursor:none!important}
+html.cc input,html.cc textarea,html.cc select{cursor:auto!important}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s,scale .2s,background .2s}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--blue);box-shadow:0 0 0 2px #fff,0 0 0 3px #000}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--blue);box-shadow:0 0 0 2px #fff,0 0 0 3px #000}
+.cc-on .cur-dot,.cc-on .cur-ring{opacity:1}
+.cur-ring.hot{scale:1.7;background:rgba(0,112,255,.2)}
+.cur-dot.hot{scale:.5}
+.cur-ring.down{scale:.75}
+.cur-ring.txt,.cur-dot.txt{opacity:0!important}
+@media (hover:none){.cur-dot,.cur-ring{display:none}}
+
+/* ---- toasts ---- */
+.toasts{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:300;display:grid;gap:.5rem;justify-items:center;translate:-50% 0;pointer-events:none;width:max-content;max-width:calc(100vw - 1.5rem)}
+.toast{display:flex;align-items:center;gap:.7rem;padding:.55rem 1.1rem;background:#fff;color:#0a2878;border:3px solid #000;border-radius:999px;box-shadow:4px 4px 0 #0a2878;font:800 .9rem "Sora",system-ui,sans-serif;animation:toast-in .4s cubic-bezier(.2,1.3,.4,1) both}
+.toast.out{animation:toast-out .3s ease forwards}
+.toast i{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;font-style:normal;font-size:.9rem;color:#fff;background:#0070ff;border:2px solid #000;border-radius:50%}
+.toast small{display:block;font-weight:600;font-size:.75rem;opacity:.75}
+@keyframes toast-in{from{opacity:0;translate:0 24px;scale:.9}}
+@keyframes toast-out{to{opacity:0;translate:0 12px}}
+
+/* ---- menu extras and achievements ---- */
+.prow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.prow .mbtn{font-size:.82rem;padding:.35rem .9rem}
+#achc{font-weight:800;opacity:.8}
+.ach-back{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:1rem;background:rgba(5,15,50,.62);backdrop-filter:blur(3px);animation:ach-in .3s both}
+.ach-back[hidden]{display:none}
+.ach-modal{width:min(34rem,100%);max-height:min(36rem,88vh);overflow:auto;padding:1.2rem;background:var(--card);color:var(--fg);border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--sh)}
+.ach-modal h2{margin:0 0 .3rem;font-size:1.3rem}
+.ach-modal .sub{margin:0 0 1rem;font-size:.9rem}
+.ach-list{display:grid;gap:.6rem;list-style:none;margin:0;padding:0}
+.ach-list li{display:flex;gap:.8rem;align-items:center;padding:.55rem .8rem;border:3px solid var(--line);border-radius:12px;background:var(--soft)}
+.ach-list li i{flex:none;width:2rem;height:2rem;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:var(--blue);border:2px solid #000;border-radius:50%}
+.ach-list li b{display:block;font-size:.95rem}
+.ach-list li span{display:block;color:var(--muted);font-size:.8rem;font-weight:600}
+.ach-list li.lock{opacity:.55}
+.ach-list li.lock i{background:#6b7fa8}
+.ach-close{margin-top:1rem}
+
+/* ---- share bar ---- */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1.4rem 0 0}
+.share-l{font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.05em;font-size:.82rem;color:var(--blue)}
+.share button,.share a{display:inline-block;padding:.28rem .9rem;font:700 .82rem "Sora",system-ui,sans-serif;color:var(--fg);background:var(--soft);border:2px solid var(--line);border-radius:999px;box-shadow:2px 2px 0 var(--sh);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.share button:hover,.share a:hover{background:var(--sky);color:#000;transform:translate(-1px,-1px)}
+.share [hidden]{display:none}
+
+/* ---- stacking cards (The Code) ---- */
+@media (min-width:700px){
+  .js-motion .code{display:block}
+  .js-motion .code .rule{position:sticky;top:calc(var(--hh,5rem) + 1rem + var(--i,0) * 20px);display:grid;align-content:center;min-height:9.5rem;margin:0 0 2.4rem;padding:1.8rem 2.2rem;transform-origin:50% 0}
+  .js-motion .code .rule.rv{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),scale .25s,filter .25s,transform .18s,box-shadow .18s}
+  .js-motion .code .rule.rv.in{scale:calc(1 - var(--k,0) * .04);filter:brightness(calc(1 - var(--k,0) * .08))}
+  .js-motion .code .rule b{font-size:5rem}
+  .js-motion .code .rule h3{font-size:1.6rem}
+  .js-motion .code .rule p{max-width:44ch;font-size:1.1rem}
+}
+
+/* ---- hero particle network ---- */
+.hero>.pcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ---- 404 mini-game ---- */
+.g404{max-width:34rem;margin:1.6rem 0 0}
+.g404 canvas{display:block;width:100%;height:auto;touch-action:none;background:#0a2878;border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--sh)}
+.g404 p{margin:.6rem 0 0;color:var(--muted);font-size:.88rem;font-weight:600}
+.g404 .g404-score{color:var(--blue);font-weight:800}
+@keyframes ach-in{from{opacity:0}}
